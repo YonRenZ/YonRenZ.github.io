@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#fdf6ea" id="metaTheme">
 <meta name="description" content="永寿县中学北校区校园墙 · 学生自制 · 非官方">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="icon" type="image/svg+xml" href="assets/badge.svg">
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" id="favicon" type="image/svg+xml">
+<style>html:not(.css-ready) body { visibility: hidden; }</style>
 </head>
 <body data-theme="sticky">
 
@@ -18,12 +18,12 @@
 <div class="blob b2" aria-hidden="true"></div>
 <div class="blob b3" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div class="watermark" aria-hidden="true"><img src="assets/badge.svg" alt=""></div>
+<div class="watermark" aria-hidden="true"><img data-badge alt=""></div>
 
 <!-- ================= 顶部 ================= -->
 <header id="header">
   <div class="nav">
-    <div class="logo"><img src="assets/badge.svg" alt="校徽" width="200" height="200"></div>
+    <div class="logo"><img data-badge alt="校徽" width="200" height="200"></div>
 <div class="nav-title">
       <b>北校区校园墙</b>
       <span>学生自己整的 · 不是官方哦</span>
@@ -126,7 +126,7 @@
 </main>
 
 <footer>
-  <div class="foot-badge" aria-hidden="true"><img src="assets/badge.svg" alt=""></div>
+  <div class="foot-badge" aria-hidden="true"><img data-badge alt=""></div>
   <div>北校区校园墙 · 学生自己整的</div>
   <div>非官方网站 · 与学校无关</div>
   <div class="visit" id="visit" aria-live="polite">
@@ -213,11 +213,59 @@
   </div>
 </div>
 
-<script src="js/app.js"></script>
+<script>
+/* 小加载器：页面资源统一从 GitHub 仓库的 raw 地址读。
+   注意：raw.githubusercontent.com 给 css / js / svg 的 Content-Type 是 text/plain，浏览器不允许直接当
+   <link> / <script> / <img> 用（会被拦掉），所以这里用 fetch 读成文本再交给浏览器：
+   css → 注入 <style>；app.js → 注入 <script>；badge.svg → 转成 Blob URL 给 <img> 和标签图标。
+   raw 拉不到时自动退回同一个仓库的 Pages 地址（https://yonrenz.github.io/…）。 */
+(function () {
+  var RAW = "https://raw.githubusercontent.com/YonRenZ/YonRenZ.github.io/refs/heads/main/";
+  var PAGES = "https://yonrenz.github.io/";
+  var OPTS = { cache: "no-store" };
+  function grab(name) {
+    return fetch(RAW + name + "?_=" + Date.now(), OPTS).then(function (r) {
+      if (!r.ok) throw new Error("raw " + r.status);
+      return r.text();
+    }).catch(function () {
+      return fetch(PAGES + name + "?_=" + Date.now(), OPTS).then(function (r) {
+        if (!r.ok) throw new Error("pages " + r.status);
+        return r.text();
+      });
+    });
+  }
+  function reveal() { document.documentElement.classList.add("css-ready"); }
+  // 兜底：资源一直拉不下来时，6 秒后也先把页面露出来，别一直空白
+var failsafe = setTimeout(reveal, 6000);
+
+  grab("style.css").then(function (css) {
+    var st = document.createElement("style");
+    st.id = "wall-style";
+    st.textContent = css;
+    document.head.appendChild(st);
+    clearTimeout(failsafe);
+    reveal();
+  }).catch(function () { clearTimeout(failsafe); reveal(); });
+
+  grab("badge.svg").then(function (svg) {
+    var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    var imgs = document.querySelectorAll("img[data-badge]");
+    for (var i = 0; i < imgs.length; i++) imgs[i].src = url;
+    var icon = document.getElementById("favicon");
+    if (icon) icon.href = url;
+  }).catch(function () {});
+
+  grab("app.js").then(function (code) {
+    var sc = document.createElement("script");
+    sc.textContent = code + "\n//# sourceURL=app.js";
+    document.body.appendChild(sc);
+  }).catch(function () {});
+})();
+</script>
 <noscript>
-  <style>
-    .post.reveal { opacity: 1 !important; transform: rotate(var(--rot)) !important; }
-  </style>
+  <div style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;background:#fdf6ea;color:#5a4a52;font:16px/1.9 sans-serif;visibility:visible">
+    需要开启 JavaScript 才能显示校园墙～<br>（样式、脚本和校徽是从 GitHub 仓库实时读取的）
+  </div>
 </noscript>
 
 </body>
