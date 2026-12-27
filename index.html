@@ -3,288 +3,366 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>北校区校园墙 · 贴贴墙</title>
-<meta name="theme-color" content="#fdf6ea" id="metaTheme">
-<meta name="description" content="永寿县中学北校区校园墙 · 学生自制 · 非官方">
+<title>北校区校园墙 · 搬新家啦</title>
+<meta name="theme-color" content="#fdf6ea">
+<meta name="description" content="永寿县中学北校区校园墙搬到新站点了：yongzhon.netlify.app，点一下跳过去～">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="badge.svg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="icon" id="favicon" type="image/svg+xml">
-<style>html:not(.css-ready) body { visibility: hidden; }</style>
+<style>
+  /* ============ 北校区校园墙 · 新站跳转页（暖阳便利贴风，单文件自包含） ============
+     放在 GitHub Pages 仓库根目录当 index.html 用；校徽读同目录的 badge.svg，
+     读不到再回落 GitHub raw 地址。点大按钮 → 跳到 https://yongzhon.netlify.app/ */
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #fdf6ea;
+    --dots: rgba(58, 49, 66, .075);
+    --ink: #3a3142;
+    --ink-soft: #6f6579;
+    --ink-faint: #a59cab;
+    --accent: #f06a5a;
+    --squiggle: #ff8a7a;
+--card: #fffdf7;
+    --card-border: rgba(58, 49, 66, .13);
+    --sticker-bg: #fff4e0;
+    --sticker-border: #ffd9a8;
+    --sticker-ink: #f06a5a;
+    --sticker-shadow: #ffe3bd;
+    --chip-bg: #fff;
+    --chip-border: rgba(58, 49, 66, .1);
+    --chip-shadow: rgba(58, 49, 66, .09);
+    --hand: "ZCOOL KuaiLe", "Yuanti SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --brush: "Ma Shan Zheng", "STKaiti", "KaiTi", "Songti SC", serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 1px 1px, var(--dots) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+
+  /* 三块柔和色晕（和主页一样的暖阳配色） */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+filter: blur(70px);
+    opacity: .55;
+    z-index: 0;
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .blob.b1 { width: 340px; height: 340px; background: #ffd6c9; top: -120px; right: -90px; }
+  .blob.b2 { width: 300px; height: 300px; background: #cdeee2; top: 42vh; left: -130px; animation-delay: -5s; }
+  .blob.b3 { width: 280px; height: 280px; background: #e4dcff; bottom: -120px; right: -80px; animation-delay: -9s; }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(0, -18px, 0) scale(1.06); }
+  }
+
+  /* 右下角的淡校徽水印 */
+  .watermark {
+    position: fixed;
+    top: 9vh;
+    right: -26vw;
+    width: min(82vw, 520px);
+    aspect-ratio: 1;
+    z-index: 0;
+    opacity: .06;
+    pointer-events: none;
+  }
+  .watermark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+
+  main {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    margin: 0 auto;
+    padding: clamp(26px, 6vh, 60px) 18px calc(30px + env(safe-area-inset-bottom));
+display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* 校徽 */
+  .badge {
+    width: 108px;
+    height: 108px;
+    transform: rotate(-5deg);
+    filter: drop-shadow(0 10px 16px rgba(143, 29, 44, .22));
+    animation: bobBadge 5.2s ease-in-out infinite alternate;
+  }
+  .badge img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  @keyframes bobBadge {
+    from { transform: rotate(-5deg) translateY(0); }
+    to   { transform: rotate(-3deg) translateY(-6px); }
+  }
+
+  /* 顶部小贴纸 */
+  .eyebrow {
+    margin: 16px 0 0;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: var(--sticker-bg);
+    border: 2px solid var(--sticker-border);
+    box-shadow: 0 3px 0 var(--sticker-shadow);
+    color: var(--sticker-ink);
+    font-family: var(--hand);
+    font-size: 14px;
+    letter-spacing: .1em;
+    line-height: 1.5;
+  }
+
+  /* 便利贴卡片 */
+  .note {
+    position: relative;
+    width: 100%;
+    margin-top: 24px;
+    padding: 42px 16px 28px;
+background: var(--card);
+    border: 2.5px dashed var(--card-border);
+    border-radius: 28px;
+    box-shadow: 0 3px 0 rgba(58, 49, 66, .06), 0 18px 36px rgba(58, 49, 66, .1);
+    transform: rotate(-.8deg);
+  }
+  /* 胶带 */
+  .note::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 116px;
+    height: 28px;
+    transform: translateX(-50%) rotate(-2deg);
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .32) 0 8px, transparent 8px 16px),
+      rgba(255, 214, 140, .78);
+    border-left: 2px dashed rgba(255, 255, 255, .7);
+    border-right: 2px dashed rgba(255, 255, 255, .7);
+    box-shadow: 0 2px 4px rgba(58, 49, 66, .08);
+    border-radius: 3px;
+  }
+  /* 会晃的小贴纸 */
+  .sticker {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+    border-radius: 11px;
+    background: var(--sticker-bg);
+    border: 2px solid var(--sticker-border);
+    box-shadow: 0 3px 0 var(--sticker-shadow);
+    color: var(--sticker-ink);
+font-family: var(--hand);
+    font-size: 13.5px;
+    line-height: 1.3;
+    letter-spacing: .04em;
+    transform: rotate(7deg);
+    animation: wobble 3.8s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(7deg); }
+    50%      { transform: rotate(2deg) translateY(-2px); }
+  }
+
+  h1 {
+    margin: 14px 0 0;
+    font-family: var(--brush);
+    font-weight: 400;
+    font-size: clamp(34px, 10.5vw, 64px);
+    line-height: 1.18;
+    letter-spacing: .02em;
+    color: var(--ink);
+    text-shadow: 4px 4px 0 #ffd9cf;
+    white-space: nowrap;
+  }
+  h1 .hl { color: var(--accent); }
+
+  /* 标题下的手绘波浪线 */
+  .squiggle {
+    display: block;
+    width: min(260px, 74%);
+    height: 16px;
+    margin: 8px auto 0;
+    overflow: visible;
+  }
+  .squiggle path {
+    fill: none;
+    stroke: var(--squiggle);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    opacity: .9;
+  }
+
+  .sub {
+    margin: 16px 0 0;
+    font-family: var(--hand);
+    font-size: 16.5px;
+    line-height: 1.7;
+color: var(--ink-soft);
+    letter-spacing: .03em;
+  }
+  .sub.small {
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+
+  /* ============ 跳转大按钮 ============ */
+  .go {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: min(320px, 100%);
+    margin: 24px auto 0;
+    padding: 16px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    background: linear-gradient(180deg, #ff9d8e, #ff7a68);
+    color: #fff;
+    font-family: var(--hand);
+    font-size: 20px;
+    letter-spacing: .08em;
+    line-height: 1.3;
+    box-shadow: 0 6px 0 #d95c4d, 0 14px 24px rgba(240, 106, 90, .32);
+    transition: transform .14s ease, box-shadow .14s ease, filter .2s ease;
+    animation: nudge 2.6s ease-in-out infinite;
+  }
+  .go:hover { filter: brightness(1.04); }
+  .go:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #d95c4d, 0 8px 14px rgba(240, 106, 90, .28);
+animation: none;
+  }
+  .go:focus-visible { outline: 3px solid #3a3142; outline-offset: 4px; }
+  .go-arrow {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 22px;
+    line-height: 1;
+    animation: arrow 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translateY(0) rotate(-.6deg); }
+    50%      { transform: translateY(-3px) rotate(.6deg); }
+  }
+  @keyframes arrow {
+    from { transform: translateX(-2px); }
+    to   { transform: translateX(4px); }
+  }
+
+  /* 按钮下面的新地址小标签 */
+  .go-url {
+    display: inline-block;
+    margin: 14px 0 0;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    border: 2px solid var(--chip-border);
+    box-shadow: 0 2px 0 var(--chip-shadow);
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    color: var(--ink-soft);
+  }
+
+  /* 新站点功能小标签 */
+  .feats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0 0;
+padding: 0;
+  }
+  .feats li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--sticker-bg);
+    border: 2px solid var(--sticker-border);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.4;
+    letter-spacing: .02em;
+  }
+
+  footer {
+    margin-top: 30px;
+    font-family: var(--hand);
+    font-size: 12.5px;
+    letter-spacing: .1em;
+    color: var(--ink-faint);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 360px) {
+    .note { padding: 44px 12px 24px; }
+    .sticker { top: 11px; right: 11px; }
+    h1 { font-size: 32px; }
+    .badge { width: 96px; height: 96px; }
+    .sub { font-size: 15.5px; }
+    .go { font-size: 18.5px; padding: 15px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
-<body data-theme="sticky">
-
-
+<body>
 
 <div class="blob b1" aria-hidden="true"></div>
 <div class="blob b2" aria-hidden="true"></div>
 <div class="blob b3" aria-hidden="true"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="watermark" aria-hidden="true"><img data-badge alt=""></div>
-
-<!-- ================= 顶部 ================= -->
-<header id="header">
-  <div class="nav">
-    <div class="logo"><img data-badge alt="校徽" width="200" height="200"></div>
-<div class="nav-title">
-      <b>北校区校园墙</b>
-      <span>学生自己整的 · 不是官方哦</span>
-    </div>
-    <div class="spacer"></div>
-    <button class="btn-post-top" id="btnOpen" type="button">
-      贴一张
-    </button>
-  </div>
-</header>
+<div class="watermark" aria-hidden="true">
+<img src="badge.svg" alt="" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/YonRenZ/YonRenZ.github.io/refs/heads/main/badge.svg';">
+</div>
 
 <main>
-  <!-- ================= Hero ================= -->
-  <section class="hero">
-    <!-- 圣诞彩灯 -->
-    <i class="garland" aria-hidden="true"></i>
-    <!-- 新春灯笼 -->
-    <div class="lantern l1" aria-hidden="true"><i class="string"></i><b class="lbody">福</b><i class="tassel"></i></div>
-    <div class="lantern l2" aria-hidden="true"><i class="string"></i><b class="lbody">春</b><i class="tassel"></i></div>
-
-    <i class="doodle cloud" aria-hidden="true"></i>
-    <i class="doodle plane" aria-hidden="true"></i>
-    <i class="doodle star1" aria-hidden="true"></i>
-    <i class="doodle star2" aria-hidden="true"></i>
-
-    <div class="sticker-line">✦ 永寿县中学 · 北校区 ✦</div>
-    <h1>校园<em>墙</em></h1>
-    <i class="squiggle" aria-hidden="true"></i>
-    <p class="sub">想说的话，<b>贴这儿就行啦</b>～<br>表白、感谢、求助、失物招领、碎碎念都欢迎</p>
-<div class="disclaimer">🔒 学生自制 · 非官方 · 和学校没关系</div>
-  </section>
-
-  <!-- ================= 每日一句 ================= -->
-  <div class="daily" id="daily">
-    <span class="daily-ico" aria-hidden="true">📮</span>
-    <div class="daily-body">
-      <b>今日一句</b>
-      <p id="dailyText"></p>
-    </div>
-    <button class="daily-next" id="dailyNext" type="button">换一句 ↻</button>
+  <div class="badge">
+    <img src="badge.svg" alt="永寿县中学北校区校园墙校徽" width="200" height="200" decoding="async"
+         onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/YonRenZ/YonRenZ.github.io/refs/heads/main/badge.svg';">
   </div>
 
-  <!-- ================= 墙墙公告（远程数据里有才会出现） ================= -->
-  <button class="notice hidden" id="notice" type="button" aria-label="查看公告">
-    <span class="n-body" id="noticeBody"></span>
-    <span class="n-more">查看全部 ›</span>
-  </button>
+  <p class="eyebrow">✦ 永寿县中学 · 北校区校园墙 ✦</p>
 
-  <!-- ================= 搜索 & 工具条 ================= -->
-  <div class="toolbar">
-    <label class="search">
-      <input id="searchInput" type="search" maxlength="30" placeholder="搜一搜关键词、班级号…" aria-label="搜索留言" autocomplete="off">
-      <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
-    </label>
-    <button class="btn-dice" id="btnDice" type="button" aria-label="随便看一张" title="随便看一张">🎲</button>
-</div>
+  <section class="note" aria-labelledby="jTitle">
+    <span class="sticker">🚚 搬新家啦</span>
+    <h1 id="jTitle">校园墙<span class="hl">搬家啦</span></h1>
+    <svg class="squiggle" viewBox="0 0 240 16" aria-hidden="true">
+      <path d="M4 9 Q 22 2 40 9 T 76 9 T 112 9 T 148 9 T 184 9 T 220 9"/>
+    </svg>
 
-  <!-- ================= 分类 ================= -->
-  <nav class="filters" id="filters" aria-label="分类"></nav>
-  <div class="feed-meta" id="feedMeta" aria-live="polite"></div>
+    <p class="sub">新站点开门啦，网页直投超方便～</p>
+    <p class="sub small">这个旧地址以后只负责指路，点下面的按钮去新家 👇</p>
 
-  <!-- ================= 便利贴 ================= -->
-  <section class="feed" id="feed" aria-live="polite"></section>
+    <a class="go" href="https://yongzhon.netlify.app/" rel="noopener">
+      <span>点我去新校园墙</span><span class="go-arrow" aria-hidden="true">→</span>
+    </a>
+    <p class="go-url">📍 yongzhon.netlify.app</p>
 
-  <!-- ================= 我投过的稿 ================= -->
-  <section class="mine hidden" id="mine">
-    <div class="mine-head">
-      <h3>📬 我投过的稿</h3>
-      <span>只存在这台设备上 · 审核通过才会上墙</span>
-    </div>
-    <ul id="mineList"></ul>
-    <div class="mine-foot"><button class="mine-clear" id="mineClear" type="button">清空记录</button></div>
-  </section>
-
-  <!-- ================= 规则 ================= -->
-  <section class="rules" id="rules">
-    <h3>贴之前先瞄一眼 👀</h3>
-    <ul>
-      <li><b>每条都会先审核</b>，通过了才会贴上墙，稍微等等就好。</li>
-      <li><b>不挂人、不造谣、不骂人</b>，别写真实姓名、班级和联系方式。</li>
-      <li><b>多说点好话</b>：感谢、求助、失物招领、学习日常、校园趣事随便贴。</li>
-      <li><b>这是学生自己做的非官方页面</b>，和学校、老师都没关系。</li>
-      <li><b>怎么投稿：</b>点右上角「贴一张」写好 → 复制内容 → 到 <a href="https://pd.qq.com/qqweb/qunpro/share?_wv=3&_wwv=128&appChannel=share&attaContentID=ae5e218968784b738da34ac0b717d117&biz=ka&businessType=9&from=246610&inviteCode=2OOpbrqIPJ7&mainSourceId=share&subSourceId=others&subc=743548638&type=7" target="_blank" rel="noopener">QQ 频道私信频道主</a>，或者发邮件到 <a href="mailto:yonrengood@gmail.com">yonrengood@gmail.com</a>，审核过了就上墙。</li>
-<li>看到不合适的留言，截图发给墙墙处理就行。</li>
+    <ul class="feats" aria-label="新站点有什么">
+      <li>✍️ 网页直投</li>
+      <li>🕵️ 审核上墙</li>
+      <li>🖥️ 管理后台</li>
     </ul>
   </section>
+
+  <footer>学生自己整的 · 非官方 · 和学校没关系</footer>
 </main>
-
-<footer>
-  <div class="foot-badge" aria-hidden="true"><img data-badge alt=""></div>
-  <div>北校区校园墙 · 学生自己整的</div>
-  <div>非官方网站 · 与学校无关</div>
-  <div class="visit" id="visit" aria-live="polite">
-    <span class="visit-ico" aria-hidden="true">👀</span>
-    <span class="visit-txt" id="visitTxt">正在数有多少人来看过…</span>
-  </div>
-  <div class="data-stamp hidden" id="dataStamp"></div>
-  <div class="foot-links">
-    <button class="foot-btn" id="btnShare" type="button">📤 分享给同学</button>
-    <button class="foot-btn" id="btnTop" type="button">⬆️ 回到顶部</button>
-  </div>
-</footer>
-
-<!-- ================= 提示条 ================= -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- ================= 换风格按钮 ================= -->
-<button class="btn-theme" id="btnTheme" type="button">🎨 换风格</button>
-
-<!-- ================= 换风格面板 ================= -->
-<div class="modal-mask theme-mask" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
-<div class="sheet theme-sheet">
-    <div class="sheet-head">
-      <h2 id="themeTitle">换个风格看看</h2>
-      <button class="sheet-close" id="themeClose" type="button" aria-label="关闭">×</button>
-    </div>
-    <p class="theme-sub">点一下就能换，来回试试哪个顺眼，选好的会记住。</p>
-    <div class="theme-list" id="themeList"></div>
-  </div>
-</div>
-
-<!-- ================= 公告弹窗 ================= -->
-<div class="modal-mask" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
-  <div class="sheet">
-    <div class="sheet-head">
-      <h2 id="noticeTitle">墙墙公告 📢</h2>
-      <button class="sheet-close" id="noticeClose" type="button" aria-label="关闭">×</button>
-    </div>
-    <div class="ann-list" id="annList"></div>
-  </div>
-</div>
-
-<!-- ================= 分享弹窗 ================= -->
-<div class="modal-mask" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-  <div class="sheet share-sheet">
-    <div class="sheet-head">
-      <h2 id="shareTitle">分享给同学 🎁</h2>
-      <button class="sheet-close" id="shareClose" type="button" aria-label="关闭">×</button>
-</div>
-    <div class="share-preview" id="sharePreview"><div class="share-loading">正在生成好看的分享图…</div></div>
-    <p class="share-tip" id="shareTip">长按图片可以保存 / 直接转发；或者点下面的按钮～</p>
-    <div class="share-actions">
-      <button class="share-main" id="btnShareNative" type="button">📤 分享到微信 / QQ / 其他平台</button>
-      <div class="share-row">
-        <button class="share-btn" id="btnShareSave" type="button">💾 保存图片</button>
-        <button class="share-btn" id="btnShareCopyImg" type="button">🖼️ 复制图片</button>
-        <button class="share-btn" id="btnShareCopyLink" type="button">🔗 复制链接</button>
-      </div>
-      <div class="share-links">
-        <span>分享链接到：</span>
-        <a id="shareQq" href="#" target="_blank" rel="noopener">QQ 好友</a>
-        <a id="shareWeibo" href="#" target="_blank" rel="noopener">微博</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= 投稿弹窗 ================= -->
-<div class="modal-mask" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="sheet" id="sheet">
-    <div id="formView">
-      <div class="sheet-head">
-        <h2 id="modalTitle">贴一张新留言</h2>
-        <button class="sheet-close" id="btnClose" type="button" aria-label="关闭">×</button>
-      </div>
-
-      <label class="field-label">选个分类</label>
-      <div class="pick-cats" id="pickCats"></div>
-
-      <label class="field-label">怎么称呼你</label>
-      <div class="sign-tabs" id="signTabs">
-        <button class="sign-tab active" type="button" data-sign="anon">🙈 匿名</button>
-        <button class="sign-tab" type="button" data-sign="nick">✏️ 起个昵称</button>
-      </div>
-      <input class="nick-input hidden" id="nickInput" type="text" maxlength="12" placeholder="起个昵称，比如「三楼的橘猫」（别用真名哦）" autocomplete="off" aria-label="昵称">
-
-      <label class="field-label" for="content">想说的话</label>
-      <textarea id="content" maxlength="300" placeholder="想对大家说点啥？审核通过后就会贴上墙～"></textarea>
-      <div class="input-row">
-        <span id="signHint">默认匿名上墙 · 别写真实姓名哦</span>
-        <span class="count" id="count">0 / 300</span>
-</div>
-
-      <p class="form-err hidden" id="formErr" role="alert"></p>
-      <button class="btn-submit" id="btnSubmit" type="button">贴上去！</button>
-      <p class="tip">点完会自动复制投稿内容：去 QQ 频道私信频道主，或发邮件到 yonrengood@gmail.com，审核过了就上墙～</p>
-    </div>
-
-    <div id="successView" class="success hidden">
-      <div class="ok-ico"></div>
-      <h3>写好咯！</h3>
-      <p>把下面这段发给墙墙，审核通过就会贴上墙～<br>这条也会记在下面「我投过的稿」里，方便你回看。</p>
-      <div class="copied" id="sumText"></div>
-      <p class="copy-state" id="copyState" aria-live="polite"></p>
-      <div class="send-to">
-        <p class="send-title">复制好了，选一种方式发给墙墙：</p>
-        <a class="send-btn send-qq" href="https://pd.qq.com/qqweb/qunpro/share?_wv=3&_wwv=128&appChannel=share&attaContentID=ae5e218968784b738da34ac0b717d117&biz=ka&businessType=9&from=246610&inviteCode=2OOpbrqIPJ7&mainSourceId=share&subSourceId=others&subc=743548638&type=7" target="_blank" rel="noopener">🐧 去 QQ 频道 → 私信频道主</a>
-        <a class="send-btn send-mail" id="btnMail" href="mailto:yonrengood@gmail.com">✉️ 发邮件到 yonrengood@gmail.com</a>
-<p class="send-note">QQ 频道里点频道主头像就能私信；邮件按钮会把内容直接填进邮件里，没装邮箱 App 的话手动把上面那段粘过去～</p>
-      </div>
-      <button class="btn-copy-again" id="btnCopyAgain" type="button">📋 再复制一次</button>
-      <button class="btn-submit" id="btnAgain" type="button">再贴一张</button>
-      <button class="btn-done" id="btnDone" type="button">好啦，关掉弹窗</button>
-    </div>
-  </div>
-</div>
-
-<script>
-/* 小加载器：页面资源统一从 GitHub 仓库的 raw 地址读。
-   注意：raw.githubusercontent.com 给 css / js / svg 的 Content-Type 是 text/plain，浏览器不允许直接当
-   <link> / <script> / <img> 用（会被拦掉），所以这里用 fetch 读成文本再交给浏览器：
-   css → 注入 <style>；app.js → 注入 <script>；badge.svg → 转成 Blob URL 给 <img> 和标签图标。
-   raw 拉不到时自动退回同一个仓库的 Pages 地址（https://yonrenz.github.io/…）。 */
-(function () {
-  var RAW = "https://raw.githubusercontent.com/YonRenZ/YonRenZ.github.io/refs/heads/main/";
-  var PAGES = "https://yonrenz.github.io/";
-  var OPTS = { cache: "no-store" };
-  function grab(name) {
-    return fetch(RAW + name + "?_=" + Date.now(), OPTS).then(function (r) {
-      if (!r.ok) throw new Error("raw " + r.status);
-return r.text();
-    }).catch(function () {
-      return fetch(PAGES + name + "?_=" + Date.now(), OPTS).then(function (r) {
-        if (!r.ok) throw new Error("pages " + r.status);
-        return r.text();
-      });
-    });
-  }
-  function reveal() { document.documentElement.classList.add("css-ready"); }
-  // 兜底：资源一直拉不下来时，6 秒后也先把页面露出来，别一直空白
-  var failsafe = setTimeout(reveal, 6000);
-
-  grab("style.css").then(function (css) {
-    var st = document.createElement("style");
-    st.id = "wall-style";
-    st.textContent = css;
-    document.head.appendChild(st);
-    clearTimeout(failsafe);
-    reveal();
-  }).catch(function () { clearTimeout(failsafe); reveal(); });
-
-  grab("badge.svg").then(function (svg) {
-    var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    var imgs = document.querySelectorAll("img[data-badge]");
-    for (var i = 0; i < imgs.length; i++) imgs[i].src = url;
-    var icon = document.getElementById("favicon");
-    if (icon) icon.href = url;
-  }).catch(function () {});
-
-  grab("app.js").then(function (code) {
-    var sc = document.createElement("script");
-    sc.textContent = code + "\n//# sourceURL=app.js";
-    document.body.appendChild(sc);
-  }).catch(function () {});
-})();
-</script>
-<noscript>
-  <div style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;background:#fdf6ea;color:#5a4a52;font:16px/1.9 sans-serif;visibility:visible">
-    需要开启 JavaScript 才能显示校园墙～<br>（样式、脚本和校徽是从 GitHub 仓库实时读取的）
-  </div>
-</noscript>
 
 </body>
 </html>
